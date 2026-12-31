@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Gift Net | Secret gift exchanges</title>
+  <link rel="icon" href="gift.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./"><img src="gift.svg" width="36" height="36" alt=""> Gift Net</a>
+      <button type="button" class="top-link" id="history-link" hidden>Past exchanges <span aria-hidden="true">↓</span></button>
+      <span class="tag" id="top-tag">THE WINTER EXCHANGE</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">✧ &nbsp; A LITTLE WINTER TRADITION</p>
+        <h1 id="title">Good gifts.<br><em>Better company.</em></h1>
+        <p>Gather your people, draw names in secret, and keep the tradition going without giving to the same person every year.</p>
+      </div>
+      <img class="hero-art" src="winter.svg" alt="">
+    </section>
+
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <p id="status" class="status" role="status"></p>
+    <noscript><p class="notice">Turn on JavaScript to create an exchange or open a private link.</p></noscript>
+
+    <section class="card" id="claim" hidden aria-labelledby="claim-title">
+      <p class="eyebrow">✧ &nbsp; YOUR PRIVATE ASSIGNMENT</p>
+      <h2 id="claim-title" tabindex="-1"></h2>
+      <p id="claim-giver"></p>
+      <p class="recipient" id="claim-recipient"></p>
+      <p class="muted">Only this assignment is shown here. Keep your link to yourself so the surprise stays a surprise.</p>
+    </section>
+
+    <div class="workspace" id="workspace" hidden>
+      <section class="card form-card" aria-labelledby="form-title">
+        <p class="eyebrow" id="form-caption">THE DRAW</p>
+        <h2 id="form-title">Set up an exchange</h2>
+        <p class="muted" id="form-description">Add your group and we’ll take care of who gives to whom.</p>
+        <form id="exchange-form">
+          <label for="exchange-title">Exchange name</label>
+          <input id="exchange-title" name="title" maxlength="120" placeholder="e.g. Cabin Christmas" required>
+          <label for="roster">Participants</label>
+          <p class="field-note" id="roster-help">One name per line. At least two people.</p>
+          <textarea id="roster" name="roster" rows="5" placeholder="Rowan&#10;Sofia&#10;Jun&#10;Casey" aria-describedby="roster-help" required></textarea>
+          <button class="primary" type="submit" id="draw-button"><span aria-hidden="true">✧</span> Draw names</button>
+        </form>
+      </section>
+      <aside class="card guide" aria-labelledby="guide-title">
+        <p class="eyebrow">A QUICK GUIDE</p>
+        <h2 id="guide-title">How it works</h2>
+        <ol>
+          <li><span class="step" aria-hidden="true">01</span><div><strong>Gather your group</strong><p>List everyone taking part in the exchange.</p></div></li>
+          <li><span class="step" aria-hidden="true">02</span><div><strong>Share private links</strong><p>Send each person their own link. They’ll only see who they’re gifting to.</p></div></li>
+          <li><span class="step" aria-hidden="true">03</span><div><strong>Come back next time</strong><p>Save your organizer link. New draws in the same group use past matches to keep things fresh.</p></div></li>
+        </ol>
+      </aside>
+    </div>
+    <section class="card history" id="history" aria-labelledby="history-title" hidden>
+      <p class="eyebrow">ORGANIZER ONLY</p>
+      <h2 id="history-title" tabindex="-1">Exchange history</h2>
+      <p class="muted">Save the organizer link somewhere private. Anyone with it can view and manage all of this group’s draws.</p>
+      <button type="button" id="copy-organizer" class="secondary">Copy organizer link</button>
+      <div id="rounds"></div>
+    </section>
+  </main>
+  <footer><span>✧ &nbsp; Gift Net · Made for good company.</span><a href="https://altaredwood.work">Alta Redwood ↗</a></footer>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <h2 id="copy-title">Copy this private link</h2>
+    <p>Your browser couldn’t copy automatically. Select and copy the link below.</p>
+    <input id="copy-input" aria-label="Private link" readonly>
+    <button class="secondary" id="close-dialog" type="button">Close</button>
+  </dialog>
+</body>
+</html>
