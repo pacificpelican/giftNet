@@ -1,0 +1,12 @@
+# Apache fallback when the host cannot set the document root to public/.
+Options -Indexes -MultiViews
+CGIPassAuth On
+
+# On shared hosting, create a private directory outside the document root and
+# set its absolute path here (requires mod_env) or in the hosting control panel.
+# SetEnv GIFT_NET_DATA_DIR "/home/YOUR_ACCOUNT/gift-net-data"
+
+RewriteEngine On
+RewriteRule ^$ public/index.html [END]
+RewriteRule ^(index\.html|api\.php|app\.js|style\.css|gift\.svg|winter\.svg)$ public/$1 [END]
+RewriteRule ^ - [F]

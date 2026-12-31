@@ -27,6 +27,9 @@ function expectError(int $status, callable $act): void
 }
 
 $directory = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'gift-net-' . bin2hex(random_bytes(12));
+if (!mkdir($directory, 0700)) {
+    throw new RuntimeException('Could not create the test data directory.');
+}
 putenv("GIFT_NET_DATA_DIR=$directory");
 try {
     expectError(422, static fn () => exchangeRequest(['action' => 'create', 'title' => 'Cabin', 'roster' => "Éloïse\néloïse"], ''));

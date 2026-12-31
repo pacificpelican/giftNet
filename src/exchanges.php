@@ -51,9 +51,41 @@ function organizerView(array $rounds, string $organizer): array
     }, $rounds);
 }
 
+function exchangeDataDirectory(): string
+{
+    $configured = getenv('GIFT_NET_DATA_DIR');
+    $default = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
+    if ($configured !== false && $configured !== '') {
+        $dir = realpath($configured);
+        if ($dir === false || !is_dir($dir)) {
+            throw new RuntimeException('GIFT_NET_DATA_DIR must point to an existing directory.');
+        }
+    } else {
+        $dir = realpath($default) ?: $default;
+    }
+
+    if (PHP_SAPI !== 'cli') {
+        $root = $_SERVER['DOCUMENT_ROOT'] ?? '';
+        $root = $root === '' ? false : realpath($root);
+        if ($root === false) {
+            throw new RuntimeException('Could not resolve the document root to verify exchange data is private.');
+        }
+        $prefix = rtrim($root, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+        $candidate = rtrim($dir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+        if (DIRECTORY_SEPARATOR === '\\') {
+            $prefix = strtolower($prefix);
+            $candidate = strtolower($candidate);
+        }
+        if (str_starts_with($candidate, $prefix)) {
+            throw new RuntimeException('Set GIFT_NET_DATA_DIR to a directory outside the document root.');
+        }
+    }
+    return $dir;
+}
+
 function withGroup(string $group, bool $write, bool $create, callable $action): array
 {
-    $dir = getenv('GIFT_NET_DATA_DIR') ?: dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
+    $dir = exchangeDataDirectory();
     if (!is_dir($dir) && !$create) {
         throw new RequestError('This link is not valid or no longer available.', 404);
     }
