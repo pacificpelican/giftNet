@@ -1,5 +1,7 @@
 # Gift Net
 
+![A caribou in a snowy pine forest with icicles](./public/winter.svg)
+
 Gift Net is a shared, account-free holiday gift exchange app. Create a group by drawing names, send each person their own private link, and save the separate organizer link to run future draws and review past pairings.
 
 ## Run locally
