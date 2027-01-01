@@ -8,5 +8,5 @@ CGIPassAuth On
 
 RewriteEngine On
 RewriteRule ^$ public/index.html [END]
-RewriteRule ^(index\.html|api\.php|app\.js|style\.css|gift\.svg|winter\.svg)$ public/$1 [END]
+RewriteRule ^(index\.html|terms\.html|privacy\.html|api\.php|app\.js|style\.css|gift\.svg|winter\.svg)$ public/$1 [END]
 RewriteRule ^ - [F]

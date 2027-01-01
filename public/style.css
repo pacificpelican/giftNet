@@ -70,7 +70,12 @@ summary time { margin-left: 10px; font-size: .85rem; color: var(--muted); font-w
 dialog { max-width: min(480px, calc(100% - 32px)); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 24px; }
 dialog::backdrop { background: #132b24aa; }
 dialog .secondary { margin-top: 14px; }
-footer { margin-block: 34px 20px; border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .82rem; }
+footer { margin-block: 34px 20px; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .82rem; }
+.policy-links { display: flex; flex-wrap: wrap; gap: 12px; color: #626762; }
+.policy { max-width: 72ch; margin: 32px auto 0; }
+.policy h1 { font-size: clamp(2.4rem, 6vw, 3.5rem); }
+.policy h2 { font-size: 1.45rem; margin-top: 1.35em; }
+.policy p { margin: .7em 0 0; }
 @media (max-width: 700px) {
   .hero, .workspace { grid-template-columns: 1fr; }
   .hero-art { height: clamp(170px, 52vw, 320px); min-height: 0; object-position: center 57%; }

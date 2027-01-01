@@ -33,6 +33,12 @@ Open <http://127.0.0.1:8080>. This address works only on your machine; deploy th
 
 With the preferred document root, PHP defaults to a private `data` directory alongside `public`; if PHP cannot write there, configure `GIFT_NET_DATA_DIR` as above. The API refuses to use a data directory inside the document root, even if `.htaccess` blocks direct access. Use a local filesystem with working `flock` and atomic rename. Back up the data directory; names and pairings are stored in JSON, not encrypted at rest. There is no automatic expiry or user-facing deletion. To retire a group, the operator can remove its JSON and lock files while the app is stopped. For a public deployment, configure host-level rate limits and a storage quota for unauthenticated group creation.
 
+The footer links to the [Terms](./public/terms.html) and [Privacy Policy](./public/privacy.html). Before publishing, review them for your deployment, including your contact details and your host's logging, backup, and retention practices.
+
+## Homepage preview
+
+![Gift Net homepage at 1024 × 768, showing the winter illustration and the exchange setup and quick guide sections](./homepage.png)
+
 ## Test
 
 ```powershell
